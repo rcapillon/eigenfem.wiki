@@ -1,5 +1,5 @@
-This is the *eigenfem* documentation wiki!
+This is the *eigenfem* documentation wiki.
 
 # Table Of Contents
-TODO!
+- [[Example cases|Example cases]]
 
