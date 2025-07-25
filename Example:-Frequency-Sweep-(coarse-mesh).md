@@ -1,4 +1,4 @@
-# Linear statics analysis
+# Frequency-domain analysis (coarse mesh)
 
 ## Geometry
 For this example, the geometry is a square plate spread along the X- and Y-directions.
