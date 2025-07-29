@@ -1,4 +1,4 @@
-# Linear statics analysis
+# Linear statics analysis with surface force
 
 ## Geometry
 For this example, the geometry is a beam along the Z-axis, with a rectangular cross-section.
