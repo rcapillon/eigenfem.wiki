@@ -51,9 +51,20 @@ The `## VOLUME FORCE` subsection only requires that the following line provide t
 
 The `## NODAL FORCE` and `## SURFACE FORCE` subsections require that the following line provide the tag number where the force will be applied uniformly, followed by another line specifying the force vector as a list.
 
-----
+The solver used in the simulation must be defined with a `# SOLVER` section and a number of subsections specific to the chosen solver. The solver type must be specified on the line following `# SOLVER`. The options are:
+- `MODAL`: Calculates a number of elastic modes for the domain under the specified Dirichlet conditions. 
+- `STATICS`: Performs a linear statics analysis under the specified Dirichlet conditions and forces
+- `FREQUENCYSWEEP`: Performs a frequency-domain analysis with specified Dirichlet conditions and forces. The problem is solved for a number of frequency points in a range, and the forces are assumed constant at each frequency value.
 
-The output options are defined in a `# OUTPUT` section. It requires both a `## STUDY NAME` subsection with the next line providing a name used to name the output VTK files, and a `## PATH` subsection with the following line giving the aboslute or relative (to the folder of the 'eigenfem' executable) path to a folder where the output files will be written. Please note that the folders in this path must already exist as the code will not create them for you and the execution will fail if the path does not exist.
+The `MODAL` solver requires a single `## N MODES` subsection followed by the number of elastic modes to compute on the following line.
+
+The `STATICS` solver requires no subsection, as the necessary Dirichlet conditions and forces must have already been specified elsewhere in the file.
+
+The `FREQUENCYSWEEP` solver requires more subsections. First, either a `## COMPUTE ROM` or `## LOAD ROM` subsection must be given, followed on the next line by either a number of elastic modes to compute and use as a reduced-order basis, or an absolute or relative path to a text file containing the vectors of the reduced basis, with each column (separated by a space) corresponding to each vector and each row containing the value for the various degrees of freedom in their numbering order, respectively.
+
+After this, the `FREQUENCYSWEEP` solver requires 3 subsections defining the frequency range for the sweep as well as the number of frequency points (the points will be evenly spaced). These subsections are `## MIN FREQUENCY`, `## MAX FREQUENCY` and `## N FREQUENCIES` each followed on the following line by the desired value.
+
+The output options are defined in a `# OUTPUT` section. It requires both a `## STUDY NAME` subsection with the next line providing a name used to name the output VTK files, and a `## PATH` subsection with the following line giving the aboslute or relative (to the folder of the 'eigenfem' executable) path to a folder where the output files will be written. Please note that the folders in this path must already exist as the code will not create them for you and the execution will fail if the path does not exist. If the `MODAL` solver was chosen, an extra subsection named `## PLOTTED MODE NUM` allows specifying (on the next line) the mode shape along those calculated that will be output as a VTK file. Please note that mode numbering starts at 0.
 
 ## Running the custom simulation
 Once the input file is saved and the code has been compiled, you can use the 'eigenfem' executable, initially located in the /build/ directory, passing it the path (absolute or relative) to the input file as an argument. 
