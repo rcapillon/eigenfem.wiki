@@ -29,7 +29,7 @@ If this documentation is not clear enough, the users are incited to look at the 
 
 When the user provides values in a subsection that are either a list or a vector, these should be written in a single line with comma-separated values.
 
-The Mesh object requires only the # MESH section with a single ## PATH subsection providing an absolute or relative (to the 'eigenfem' executable's folder) path to the mesh file. So it should look like this:
+The Mesh object requires only the `# MESH` section with a single `## PATH` subsection providing an absolute or relative (to the 'eigenfem' executable's folder) path to the mesh file. So it should look like this:
 ```
 # MESH
 ## PATH
@@ -37,11 +37,11 @@ The Mesh object requires only the # MESH section with a single ## PATH subsectio
 # END MESH
 ```
 
-The Model object requires a # MATERIAL section providing material properties to construct a material that will be applied to the whole domain. The required properties are mass density (in kg/m^3), Young's modulus (in Pa) and Poisson's ratio (unitless). The corresponding subsections are ## MASS DENSITY, ## YOUNG MODULUS and ## POISSON RATIO, each followed with a single line containing the numerical value for these properties.
+The Model object requires a `# MATERIAL` section providing material properties to construct a material that will be applied to the whole domain. The required properties are mass density (in kg/m^3), Young's modulus (in Pa) and Poisson's ratio (unitless). The corresponding subsections are `## MASS DENSITY`, `## YOUNG MODULUS` and `## POISSON RATIO`, each followed with a single line containing the numerical value for these properties.
 
-The Model object also requires a # DIRICHLET section, with a single ## TAGS subsection and a list of tag numbers on the following line. These groups of 2D elements will be clamped (zero Dirichlet condition) during the simulation.
+The Model object also requires a `# DIRICHLET` section, with a single `## TAGS` subsection and a list of tag numbers on the following line. These groups of 2D elements will be clamped (zero Dirichlet condition) during the simulation.
 
-Optionnaly, a Rayleigh damping (proportional to mass and stiffness) can be defined in a # DAMPING section with ## MASS and ## STIFFNESS subsections providing, on the following line, the coefficients applied to the mass and stiffness global matrices respectively.
+Optionnaly, a Rayleigh damping (proportional to mass and stiffness) can be defined in a `# DAMPING` section with `## MASS` and `## STIFFNESS` subsections providing, on the following line, the coefficients applied to the mass and stiffness global matrices respectively.
 
 ## Running the custom simulation
 Once the input file is saved and the code has been compiled, you can use the 'eigenfem' executable, initially located in the /build/ directory, passing it the path (absolute or relative) to the input file as an argument. 
