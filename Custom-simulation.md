@@ -43,6 +43,18 @@ The Model object also requires a `# DIRICHLET` section, with a single `## TAGS` 
 
 Optionnaly, a Rayleigh damping (proportional to mass and stiffness) can be defined in a `# DAMPING` section with `## MASS` and `## STIFFNESS` subsections providing, on the following line, the coefficients applied to the mass and stiffness global matrices respectively.
 
+Also optionnaly, forces can be defined in a `# FORCES` section. Forces are not involved when using the 'MODAL' solver, but are necessary with the 'STATICS' and 'FREQUENCYSWEEP' solvers in order to obtain a non-zero displacement solution.
+
+The three available types of forces, namely nodal, surface and volume forces, can be defined in `## NODAL FORCE`, `## SURFACE FORCE` and `## VOLUME FORCE` subsections respectively. Multiple subsections defining forces of the same type can be provided, even when applied to the same tag, in which case the forces will be summed at their common location.
+
+The `## VOLUME FORCE` subsection only requires that the following line provide the volume force vector as a list (comma-separated X, Y and Z values). This is because only a single 3D physical group can be handled by the code for now.
+
+The `## NODAL FORCE` and `## SURFACE FORCE` subsections require that the following line provide the tag number where the force will be applied uniformly, followed by another line specifying the force vector as a list.
+
+----
+
+The output options are defined in a `# OUTPUT` section. It requires both a `## STUDY NAME` subsection with the next line providing a name used to name the output VTK files, and a `## PATH` subsection with the following line giving the aboslute or relative (to the folder of the 'eigenfem' executable) path to a folder where the output files will be written. Please note that the folders in this path must already exist as the code will not create them for you and the execution will fail if the path does not exist.
+
 ## Running the custom simulation
 Once the input file is saved and the code has been compiled, you can use the 'eigenfem' executable, initially located in the /build/ directory, passing it the path (absolute or relative) to the input file as an argument. 
 
