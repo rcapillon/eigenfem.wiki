@@ -1,6 +1,10 @@
 This is the *eigenfem* documentation wiki.
 
-# Table Of Contents
-- [[Example cases|Example cases]]
-- [[Running a custom simulation|Custom simulation]]
+Learn about the various pre-made simulation examples here: 
+
+[[Example cases|Example cases]]
+
+Learn how to set up a custom simulation here:
+
+[[Running a custom simulation|Custom simulation]]
 
